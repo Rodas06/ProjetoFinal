@@ -5,12 +5,15 @@
 #include <utility>
 using namespace std;
 class Msg {
-private:
+protected:
     string info;
+    bool enviada = false;
 public:
     Msg(const string &info);
     virtual ~Msg() = default;
     virtual void getType() const = 0;
+    virtual void print() const = 0;  
+    virtual string serialize() = 0;
 };
 
 class EmailMsg : public Msg {
@@ -25,8 +28,14 @@ public:
     }
     string getOrigem(){return srcAddr;}
     string getDest(){return dstAddr;}
+    void print() const override {
+        cout << "ID: " << ID << ", Tipo: Email, Origem: " << srcAddr << ", Destino: " << dstAddr << ", Conteudo: " << info << endl;
+    }
+    string serialize() override {
+        return "email," + info + "," + srcAddr + "," + dstAddr;
+    }
 };
-int EmailMsg :: n = 1;
+
 
 class MobileMsg : public Msg {
 private:
@@ -41,5 +50,5 @@ public:
     string getNumOrigem(){return srcPhoneNo;}
     string getNumDest(){return dstPhoneNo;}
 };
-int MobileMsg :: n = 1000;
+
 #endif
