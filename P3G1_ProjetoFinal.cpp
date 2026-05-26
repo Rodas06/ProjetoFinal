@@ -2,6 +2,7 @@
 #include <string>
 #include "User.h"
 #include "Msg.h"
+#include "NetworkSocket.h"
 #include <fstream>
 #include <vector>
 #include <memory>
