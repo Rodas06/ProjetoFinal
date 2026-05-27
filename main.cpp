@@ -25,43 +25,51 @@ using namespace std;
 
 using namespace std;
 void InfoUser(vector<User> &utilizadores){
+    string nome, email, telemovel;
     cout << "Introduza o nome do utilizador: ";
-    string nome;
     getline(cin, nome);
 
     cout << "Introduza o email do utilizador: ";
-    string email;
     getline(cin,email);
 
     cout << "Introduza o telemóvel do utilizador: ";
-    string telemovel;
     getline(cin, telemovel);
 
     User user(nome, email, telemovel);
     utilizadores.push_back(user);
+    cout << "Utilizador adicionado com sucesso!" << endl;
 }
 void FileInput(vector<User> &utilizadores){
     string file;
-    cin.clear();
-    cin >> file;
+    cout << "Nome do ficheiro de utilizadores CSV: ";
+    getline(cin, file);
+    /*cin.clear();
+    cin.ignore();*/
+    
+
     ifstream ficheiro(file);
     string linha;
-    vector<User> listaUtilizadores;
 
     if (ficheiro.is_open()) {
+        int cont = 0;
         while (getline(ficheiro, linha)) {
+            if(linha.empty()) continue; // Ignorar linhas vazias
             size_t pos1 = linha.find(',');
             size_t pos2 = linha.find(',', pos1 + 1);
-
+        
+        if(pos1 != string::npos && pos2 != string::npos) {
             string nome = linha.substr(0, pos1);
             string email = linha.substr(pos1 + 1, pos2 - pos1 - 1);
             string telemovel = linha.substr(pos2 + 1);
 
-            listaUtilizadores.emplace_back(nome, email, telemovel);
+            utilizadores.emplace_back(nome, email, telemovel);
+            cont++;
         }
+    }
+        cout << cont << " Utilizadores carregados com sucesso" << endl;
         ficheiro.close();
     } else {
-        cout << "Não foi possível abrir o ficheiro." << endl;
+        cout << "Erro ao abrir o ficheiro." << endl;
     }
 }
 void printInfo(vector <User> &utilizadores) {
@@ -97,24 +105,39 @@ void criarMensagem(vector<Msg*> &mensagens) {
 void FileMsgInput(vector<Msg*> &mensagens) {
     string file;
     cout << "Nome do ficheiro de mensagens CSV: ";
-    cin >> file;
+    getline(cin, file);
+
     ifstream ficheiro(file);
     string linha;
     if (ficheiro.is_open()) {
+        int cont = 0;
         while (getline(ficheiro, linha)) {
+            if(linha.empty()) continue;
             size_t p1 = linha.find(',');
             size_t p2 = linha.find(',', p1 + 1);
             size_t p3 = linha.find(',', p2 + 1);
+
             if (p1 != string::npos && p2 != string::npos && p3 != string::npos) {
                 string tipo = linha.substr(0, p1);
                 string info = linha.substr(p1 + 1, p2 - p1 - 1);
                 string src = linha.substr(p2 + 1, p3 - p2 - 1);
                 string dst = linha.substr(p3 + 1);
-                if (tipo == "email") mensagens.push_back(new EmailMsg(info, src, dst));
-                else if (tipo == "sms") mensagens.push_back(new MobileMsg(info, src, dst));
+                if (tipo == "email") {
+                    mensagens.push_back(new EmailMsg(info, src, dst));
+                    cont ++;
+                }
+                else if (tipo == "sms") {
+                    mensagens.push_back(new MobileMsg(info, src, dst));
+                    cont ++;
+                }
             }
         }
         ficheiro.close();
+        cout << cont << " Mensagens carregadas com sucesso" << endl;
+        
+    }
+    else{
+        cout << "Erro ao abrir o ficheiro." << endl;
     }
 }
 
@@ -192,9 +215,11 @@ int main() {
         cin.ignore();
 
         if (opcao == 1) {
+            InfoUser(utilizadores);
             // TODO: ler nome, email, telefone e fazer push_back em 'utilizadores'
 
         } else if (opcao == 2) {
+            FileInput(utilizadores);
             // TODO: pedir nome do ficheiro e carregar utilizadores (Passo 5)
 
         } else if (opcao == 3) {
@@ -202,10 +227,12 @@ int main() {
                 cout << u << "\n";
 
         } else if (opcao == 4) {
+            criarMensagem(pendentes);
             // TODO: perguntar tipo (Email/SMS), ler campos e push_back em 'pendentes'
             // Lembre-se de usar 'new EmailMsg(...)' ou 'new MobileMsg(...)'
 
         } else if (opcao == 5) {
+            FileMsgInput(pendentes);
             // TODO: pedir nome do ficheiro e carregar mensagens (Passo 5)
 
         } else if (opcao == 6) {
@@ -215,6 +242,33 @@ int main() {
                 cout << *m << "\n";
 
         } else if (opcao == 7) {
+                if(pendentes.empty()){
+                    cout << "Nenhuma mensagem para enviar." << endl;
+                    continue;
+                }
+                NetworkSocket cliente(0);     // porta 0 = SO escolhe uma porta livre
+                if (!cliente.isValid()) {
+                    cerr << "Erro ao criar socket.\n";
+                    continue;
+                }
+                if(!cliente.setRemoteAddress("127.0.0.1", 5000)) {
+                    cerr << "Erro ao definir endereco remoto.\n";
+                    continue;
+                }
+                ofstream logFile("mensagens.log", ios::app);
+                for(Msg* m : pendentes) {
+                    string texto = m->serialize();
+                    if(cliente.send(texto)) {
+                        cout << "Enviada: " << *m << "\n";
+                        logFile << texto << "\n";
+                        enviadas.push_back(m); 
+                    }
+                    else {
+                        cout << "Erro ao enviar mensagem" << endl;
+                    }
+                }
+                pendentes.clear(); // Limpa a lista de mensagens pendentes, mas não apaga
+                logFile.close();
             // TODO: enviar via sockets (Passo 6)
 
         } else if (opcao == 8) {
