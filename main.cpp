@@ -1,27 +1,11 @@
-// Programa de teste incremental — PPO Projeto Final
-//
-// Instruções:
-//   1. Implemente as classes pedidas nos seus próprios ficheiros .h / .cpp.
-//   2. Vá activando cada passo (mude #if 0  para  #if 1) à medida que
-//      tiver o código correspondente a compilar e a funcionar.
-//   3. Adicione os novos .cpp ao CMakeLists.txt conforme indicado aí.
-//
-// Ordem sugerida: Passo 1 → 2 → 3 → 4 → 5 → 6
-
 #include <iostream>
 #include <string>
-#include "User.h"
-#include "Msg.h"
-#include "NetworkSocket.h"
 #include <fstream>
 #include <vector>
 #include <memory>
-using namespace std;
-   // necessário a partir do Passo 5
-
-// Descomente quando criar os ficheiros:
-// #include "User.h"
-// #include "Msg.h"
+#include "User.h"
+#include "Msg.h"
+#include "NetworkSocket.h"
 
 using namespace std;
 void InfoUser(vector<User> &utilizadores){
@@ -43,17 +27,14 @@ void FileInput(vector<User> &utilizadores){
     string file;
     cout << "Nome do ficheiro de utilizadores CSV: ";
     getline(cin, file);
-    /*cin.clear();
-    cin.ignore();*/
     
-
     ifstream ficheiro(file);
     string linha;
 
     if (ficheiro.is_open()) {
         int cont = 0;
         while (getline(ficheiro, linha)) {
-            if(linha.empty()) continue; // Ignorar linhas vazias
+            if(linha.empty()) continue; 
             size_t pos1 = linha.find(',');
             size_t pos2 = linha.find(',', pos1 + 1);
         
@@ -70,11 +51,6 @@ void FileInput(vector<User> &utilizadores){
         ficheiro.close();
     } else {
         cout << "Erro ao abrir o ficheiro." << endl;
-    }
-}
-void printInfo(vector <User> &utilizadores) {
-    for (const auto &u : utilizadores) {
-        cout << "Nome: " << u.getNome() << ", Email: " << u.getEmail() << ", Telemóvel: " << u.getTelemovel() << endl;
     }
 }
 void criarMensagem(vector<Msg*> &mensagens) {
@@ -143,13 +119,24 @@ void FileMsgInput(vector<Msg*> &mensagens) {
 
 int main() {
 #if 1
+User u1("António", "aa@site.pt",  "+351 999888777");
+    User u2("Maria",   "mm@mail.com", "+1 234432234");
+
+    cout << u1 << "\n";
+    cout << u2 << "\n";
+    // Saída esperada (o formato exacto depende do seu operator<<):
+    //   Utilizador: António, email: aa@site.pt, Movel: +351 999888777.
+    //   Utilizador: Maria, email: mm@mail.com, Movel: +1 234432234.
 #endif
-    // =========================================================
-    // PASSO 2 — Classes EmailMsg e MobileMsg
-    // Descomente o #include "Msg.h" no topo e active este bloco
-    // quando tiver as duas classes a compilar.
-    // =========================================================
+    
 #if 1
+    EmailMsg m1("Mensagem de teste 1", "aa@ua.pt", "bb@ua.pt");
+    EmailMsg m2("Mensagem de teste 2", "cc@ua.pt", "bb@ua.pt");
+    EmailMsg m3("Mensagem de teste 3", "ax@ua.pt", "dd@ua.pt");
+
+    MobileMsg s1("SMS de teste 1", "912345678", "987654321");
+    MobileMsg s2("SMS de teste 2", "911111111", "922222222");
+    MobileMsg s3("SMS de teste 3", "933333333", "944444444");
     cout << "\n--- Emails ---\n";
     cout << m1 << "\n" << m2 << "\n" << m3 << "\n";
     // IDs esperados: #1, #2, #3
@@ -158,15 +145,8 @@ int main() {
     cout << s1 << "\n" << s2 << "\n" << s3 << "\n";
     // IDs esperados: #1000, #1001, #1002
 #endif
-    // =========================================================
-    // PASSO 3 — Polimorfismo: vector<Msg*>
-    // Active quando o Passo 2 estiver a funcionar.
-    //
-    // ATENÇÃO: use sempre 'new' para criar os objectos — ficam
-    // guardados no heap e o ponteiro mantém-se válido dentro do
-    // vector. No final, liberta a memória com 'delete'.
-    // =========================================================
-#if 0
+    
+#if 1
     vector<Msg*> mensagens;
     mensagens.push_back(new EmailMsg("aa@ua.pt",   "bb@ua.pt",   "Email na lista"));
     mensagens.push_back(new MobileMsg("912345678", "987654321",  "SMS na lista"));
@@ -187,13 +167,7 @@ int main() {
     mensagens.clear();
 #endif
 
-
-    // =========================================================
-    // PASSO 4 — Menu interactivo e gestão de utilizadores/mensagens
-    // (Parte B — introdução pelo teclado)
-    // Active quando iniciar a Parte B.
-    // =========================================================
-#if 0
+#if 1
     vector<User>  utilizadores;
     vector<Msg*>  pendentes;    // mensagens ainda não enviadas
     vector<Msg*>  enviadas;     // mensagens já enviadas (Parte C)
@@ -256,6 +230,7 @@ int main() {
                     continue;
                 }
                 ofstream logFile("mensagens.log", ios::app);
+                    vector<Msg*> falhadas; // Para armazenar mensagens que falharam ao enviar
                 for(Msg* m : pendentes) {
                     string texto = m->serialize();
                     if(cliente.send(texto)) {
@@ -265,9 +240,10 @@ int main() {
                     }
                     else {
                         cout << "Erro ao enviar mensagem" << endl;
+                        falhadas.push_back(m);
                     }
                 }
-                pendentes.clear(); // Limpa a lista de mensagens pendentes, mas não apaga
+                pendentes = falhadas; // Limpa a lista de mensagens pendentes, mas não apaga
                 logFile.close();
             // TODO: enviar via sockets (Passo 6)
 
@@ -325,7 +301,7 @@ int main() {
     //   3. Corra o servidor numa janela separada:
     //        ./servidor   (compilado de 'Codigo Sockets II')
     // =========================================================
-#if 0
+/*#if 1
     NetworkSocket cliente(0);   // porta 0 = SO escolhe uma porta livre
     if (!cliente.isValid()) {
         cerr << "Erro ao criar socket.\n";
@@ -351,7 +327,7 @@ int main() {
             //       (ou marcar com um flag na própria mensagem)
         }
     }
-#endif
+#endif*/
 
     return 0;
 }

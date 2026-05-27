@@ -3,4 +3,10 @@ project(Projeto)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(Projeto P3G1_ProjetoFinal.cpp Msg.cpp)
+# Adicionados todos os ficheiros de implementação (.cpp) necessários
+add_executable(Projeto 
+    main.cpp 
+    User.cpp 
+    Msg.cpp 
+    NetworkSocket.cpp
+)
