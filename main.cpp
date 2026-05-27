@@ -121,15 +121,12 @@ void FileMsgInput(vector<Msg*> &mensagens) {
 int main() {
 #if 1
 #endif
-
-
     // =========================================================
     // PASSO 2 — Classes EmailMsg e MobileMsg
     // Descomente o #include "Msg.h" no topo e active este bloco
     // quando tiver as duas classes a compilar.
     // =========================================================
 #if 1
-
     cout << "\n--- Emails ---\n";
     cout << m1 << "\n" << m2 << "\n" << m3 << "\n";
     // IDs esperados: #1, #2, #3
@@ -138,8 +135,6 @@ int main() {
     cout << s1 << "\n" << s2 << "\n" << s3 << "\n";
     // IDs esperados: #1000, #1001, #1002
 #endif
-
-
     // =========================================================
     // PASSO 3 — Polimorfismo: vector<Msg*>
     // Active quando o Passo 2 estiver a funcionar.
