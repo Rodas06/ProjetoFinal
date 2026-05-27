@@ -1,7 +1,7 @@
 #ifndef USER_H
 #define USER_H
 #include <string>
-#include <utility>
+#include <iostream>
 
 using namespace std;
 
@@ -9,11 +9,10 @@ class User {
 private:
     string nome, email, telemovel;
 public:
-    User(string n, string e, string t) 
-        : nome(std::move(n)), email(std::move(e)), telemovel(std::move(t)) {}
-
-    string getNome() const { return nome; }
-    string getEmail() const { return email; }
-    string getTelemovel() const { return telemovel; }
+    User(const string &n, const string &e, const string &t);
+    string getNome() const;
+    string getEmail() const;
+    string getTelemovel() const;
+    friend ostream& operator<<(ostream& os, const User& user);
 };
 #endif
