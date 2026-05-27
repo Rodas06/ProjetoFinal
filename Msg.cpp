@@ -13,12 +13,12 @@ string EmailMsg ::getOrigem(){return srcAddr;}
 string EmailMsg ::getDest(){return dstAddr;}
 
 void EmailMsg :: print(ostream& os) const{
-        os << "ID: " << ID << endl << "Tipo:" << getType() << endl << "Origem:" << srcAddr 
+        os << "ID: " << ID << endl << "Tipo:" << getType() << endl << "Origem:" << srcAddr
         << endl << "Destino: " << dstAddr << endl << "Conteudo: " << info << endl;
     }
-    string EmailMsg :: serialize()  {
-        return "email," + info + "," + srcAddr + "," + dstAddr;
-    }
+string EmailMsg :: serialize()  {
+    return "{\"ID\": " + to_string(ID) + ", \"info\": \"" + info + "\", \"srcAddr\": \"" + srcAddr + "\", \"dstAddr\": \"" + dstAddr + "\"}";
+}
 
 MobileMsg::MobileMsg(const string &info, string src, string dst) : Msg(info), ID(n++), srcPhoneNo(std::move(src)), dstPhoneNo(std::move(dst)){}
     
@@ -34,5 +34,5 @@ void MobileMsg :: print(ostream& os) const {
         << endl << "Destino: " << dstPhoneNo << endl << "Conteudo: " << info << endl;
     }
 string MobileMsg :: serialize() {
-        return "sms," + info + "," + srcPhoneNo + "," + dstPhoneNo;
-    }
+    return "{\"ID\": " + to_string(ID) + ", \"info\": \"" + info + "\", \"srcPhoneNo\": \"" + srcPhoneNo + "\", \"dstPhoneNo\": \"" + dstPhoneNo + "\"}";
+}
