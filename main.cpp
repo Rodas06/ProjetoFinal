@@ -223,7 +223,7 @@ User u2("Maria",   "mm@mail.com", "+1 234432234");
                     cerr << "Erro ao criar socket.\n";
                     continue;
                 }
-                if(!cliente.setRemoteAddress("172.20.10.4", 5000)) {
+                if(!cliente.setRemoteAddress("192.168.23.1", 5000)) {
                     cerr << "Erro ao definir endereco remoto.\n";
                     continue;
                 }
