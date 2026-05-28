@@ -1,6 +1,6 @@
 // Formas de compilar/executar: mkdir build -> cd build -> cmake .. -> make -> ./Projeto
 // ou : g++ -std=c++20 main.cpp User.cpp Msg.cpp NetworkSocket.cpp -o Projeto -> ./Projeto
-// IPs para comunicacao entre dois computadores: server -> 192.168.23.1, cliente -> 192.168.23.2
+// IPs para comunicacao entre dois computadores: server : 192.168.23.1 -> 192.168.23.2
 #include <iostream>
 #include <string>
 #include <fstream>
