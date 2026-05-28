@@ -125,7 +125,7 @@ int main() {
 #if 1
 User u1("António", "aa@site.pt",  "+351 999888777");
 User u2("Maria",   "mm@mail.com", "+1 234432234");
-
+    cout << "===Teste===" << endl;
     cout << u1 << "\n";
     cout << u2 << "\n";
     // Saída esperada (o formato exacto depende do seu operator<<):
