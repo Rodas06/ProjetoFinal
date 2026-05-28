@@ -13,7 +13,7 @@ string EmailMsg ::getOrigem(){return srcAddr;}
 string EmailMsg ::getDest(){return dstAddr;}
 
 void EmailMsg :: print(ostream& os) const{
-        os << "ID: " << ID << endl << "Tipo:" << getType() << endl << "Origem:" << srcAddr
+        os << "#" << ID << endl << "Tipo:" << getType() << endl << "Origem:" << srcAddr
         << endl << "Destino: " << dstAddr << endl << "Conteudo: " << info << endl;
     }
 string EmailMsg :: serialize()  {
@@ -30,7 +30,7 @@ string MobileMsg :: getNumOrigem(){return srcPhoneNo;}
 string MobileMsg :: getNumDest(){return dstPhoneNo;}
     
 void MobileMsg :: print(ostream& os) const {
-        os << "ID: " << ID << endl << "Tipo:" << getType() << endl << "Origem:" << srcPhoneNo 
+        os << "#" << ID << endl << "Tipo:" << getType() << endl << "Origem:" << srcPhoneNo 
         << endl << "Destino: " << dstPhoneNo << endl << "Conteudo: " << info << endl;
     }
 string MobileMsg :: serialize() {

@@ -122,7 +122,7 @@ void FileMsgInput(vector<Msg*> &mensagens) {
 int main() {
 #if 1
 User u1("António", "aa@site.pt",  "+351 999888777");
-    User u2("Maria",   "mm@mail.com", "+1 234432234");
+User u2("Maria",   "mm@mail.com", "+1 234432234");
 
     cout << u1 << "\n";
     cout << u2 << "\n";
@@ -150,10 +150,10 @@ User u1("António", "aa@site.pt",  "+351 999888777");
     
 #if 1
     vector<Msg*> mensagens;
-    mensagens.push_back(new EmailMsg("aa@ua.pt",   "bb@ua.pt",   "Email na lista"));
-    mensagens.push_back(new MobileMsg("912345678", "987654321",  "SMS na lista"));
-    mensagens.push_back(new EmailMsg("cc@ua.pt",   "dd@ua.pt",   "Outro email"));
-    mensagens.push_back(new MobileMsg("933333333", "944444444",  "Outro SMS"));
+    mensagens.push_back(new EmailMsg("Email na lista", "aa@ua.pt",   "bb@ua.pt"));
+    mensagens.push_back(new MobileMsg("SMS na lista", "912345678", "987654321"));
+    mensagens.push_back(new EmailMsg("Outro email", "cc@ua.pt",   "dd@ua.pt"));
+    mensagens.push_back(new MobileMsg("Outro SMS", "933333333", "944444444"));
 
     cout << "\n--- Todas as mensagens (polimorfismo) ---\n";
     for (Msg* m : mensagens) {
