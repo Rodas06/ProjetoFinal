@@ -177,16 +177,16 @@ User u2("Maria",   "mm@mail.com", "+1 234432234");
 
     int opcao = -1;
     while (opcao != 0) {
-        cout << "\n=== Menu ===\n"
-             << "1. Adicionar utilizador (teclado)\n"
-             << "2. Carregar utilizadores de ficheiro CSV\n"
-             << "3. Listar utilizadores\n"
-             << "4. Adicionar mensagem (teclado)\n"
-             << "5. Carregar mensagens de ficheiro CSV\n"
-             << "6. Listar mensagens pendentes\n"
-             << "7. Enviar mensagens pendentes\n"   // activar no Passo 6
-             << "8. Listar mensagens enviadas\n"    // activar no Passo 6
-             << "0. Sair\n"
+        cout << "\n--=== Menu ===--\n"
+             << "1.) Adicionar utilizador (teclado)\n"
+             << "2.) Carregar utilizadores de ficheiro CSV\n"
+             << "3.) Listar utilizadores\n"
+             << "4.) Adicionar mensagem (teclado)\n"
+             << "5.) Carregar mensagens de ficheiro CSV\n"
+             << "6.) Listar mensagens pendentes\n"
+             << "7.) Enviar mensagens pendentes\n"   // activar no Passo 6
+             << "8.) Listar mensagens enviadas\n"    // activar no Passo 6
+             << "0.) Sair\n"
              << "Opcao: ";
         cin >> opcao;
         cin.ignore();
@@ -223,7 +223,7 @@ User u2("Maria",   "mm@mail.com", "+1 234432234");
                     cerr << "Erro ao criar socket.\n";
                     continue;
                 }
-                if(!cliente.setRemoteAddress("127.0.0.1", 5000)) {
+                if(!cliente.setRemoteAddress("192.168.63.255", 5000)) {
                     cerr << "Erro ao definir endereco remoto.\n";
                     continue;
                 }
