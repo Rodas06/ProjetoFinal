@@ -1,4 +1,4 @@
-// Formas de compilar: mkdir build -> cd build -> cmake .. -> make -> ./Projeto
+// Formas de compilar/executar: mkdir build -> cd build -> cmake .. -> make -> ./Projeto
 // ou : g++ -std=c++20 main.cpp User.cpp Msg.cpp NetworkSocket.cpp -o Projeto -> ./Projeto
 #include <iostream>
 #include <string>
