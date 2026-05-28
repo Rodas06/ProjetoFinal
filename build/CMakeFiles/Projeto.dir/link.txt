@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/Projeto.dir/main.cpp.o CMakeFiles/Projeto.dir/User.cpp.o CMakeFiles/Projeto.dir/Msg.cpp.o CMakeFiles/Projeto.dir/NetworkSocket.cpp.o -o Projeto 
