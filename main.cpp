@@ -10,6 +10,7 @@
 #include "NetworkSocket.h"
 
 using namespace std;
+
 void InfoUser(vector<User> &utilizadores){
     string nome, email, telemovel;
     cout << "Introduza o nome do utilizador: ";
@@ -192,11 +193,9 @@ User u2("Maria",   "mm@mail.com", "+1 234432234");
 
         if (opcao == 1) {
             InfoUser(utilizadores);
-            // TODO: ler nome, email, telefone e fazer push_back em 'utilizadores'
 
         } else if (opcao == 2) {
             FileInput(utilizadores);
-            // TODO: pedir nome do ficheiro e carregar utilizadores (Passo 5)
 
         } else if (opcao == 3) {
             for (const User& u : utilizadores)
@@ -204,12 +203,9 @@ User u2("Maria",   "mm@mail.com", "+1 234432234");
 
         } else if (opcao == 4) {
             criarMensagem(pendentes);
-            // TODO: perguntar tipo (Email/SMS), ler campos e push_back em 'pendentes'
-            // Lembre-se de usar 'new EmailMsg(...)' ou 'new MobileMsg(...)'
-
+            
         } else if (opcao == 5) {
             FileMsgInput(pendentes);
-            // TODO: pedir nome do ficheiro e carregar mensagens (Passo 5)
 
         } else if (opcao == 6) {
             if (pendentes.empty())
@@ -261,15 +257,6 @@ User u2("Maria",   "mm@mail.com", "+1 234432234");
     for (Msg* m : enviadas)  delete m;
 #endif
 
-
-    // =========================================================
-    // PASSO 5 — Leitura de ficheiros CSV
-    // (Parte B — carregamento a partir de ficheiro)
-    //
-    // O formato dos ficheiros CSV (separador, colunas, como distinguir
-    // EmailMsg de MobileMsg, ...) é uma decisão de projecto sua.
-    // Defina o formato, documente-o e crie ficheiros de teste.
-    // =========================================================
 #if 0
     // Exemplo de esqueleto para leitura de utilizadores:
     //
