@@ -1,29 +1,260 @@
-// cliente.cpp
-#include "NetworkSocket.h"
+// Formas de compilar/executar: mkdir build -> cd build -> cmake .. -> make -> ./Projeto
+// ou : g++ -std=c++20 main.cpp User.cpp Msg.cpp NetworkSocket.cpp -o Projeto -> ./Projeto
+// IPs para comunicacao entre dois computadores: server -> 192.168.23.1, cliente -> 192.168.23.2
 #include <iostream>
-#include <thread>
-#include <chrono>
+#include <string>
+#include <fstream>
+#include <vector>
+#include <memory>
+#include "User.h"
+#include "Msg.h"
+#include "NetworkSocket.h"
+
+using namespace std;
+
+void InfoUser(vector<User> &utilizadores){
+    string nome, email, telemovel;
+    cout << "Introduza o nome do utilizador: ";
+    getline(cin, nome);
+
+    cout << "Introduza o email do utilizador: ";
+    getline(cin,email);
+
+    cout << "Introduza o telemóvel do utilizador: ";
+    getline(cin, telemovel);
+
+    User user(nome, email, telemovel);
+    utilizadores.push_back(user);
+    cout << "Utilizador adicionado com sucesso!" << endl;
+}
+void FileInput(vector<User> &utilizadores){
+    string file;
+    cout << "Nome do ficheiro de utilizadores CSV: ";
+    getline(cin, file);
+    
+    ifstream ficheiro(file);
+    string linha;
+
+    if (ficheiro.is_open()) {
+        int cont = 0;
+        while (getline(ficheiro, linha)) {
+            if(linha.empty()) continue; 
+            size_t pos1 = linha.find(',');
+            size_t pos2 = linha.find(',', pos1 + 1);
+        
+        if(pos1 != string::npos && pos2 != string::npos) {
+            string nome = linha.substr(0, pos1);
+            string email = linha.substr(pos1 + 1, pos2 - pos1 - 1);
+            string telemovel = linha.substr(pos2 + 1);
+
+            utilizadores.emplace_back(nome, email, telemovel);
+            cont++;
+        }
+    }
+        cout << cont << " Utilizadores carregados com sucesso" << endl;
+        ficheiro.close();
+    } else {
+        cout << "Erro ao abrir o ficheiro." << endl;
+    }
+}
+void criarMensagem(vector<Msg*> &mensagens) {
+    int tipo;
+    cout << "Tipo de mensagem (1-Email, 2-SMS): ";
+    cin >> tipo;
+    cin.ignore();
+    string texto, rem, dest;
+    cout << "Mensagem:";
+    getline(cin, texto);
+    if (tipo == 1) {
+        cout << "Email do/a remetente: ";
+        getline(cin, rem);
+        cout << "Email do/a destinatario/a:";
+        getline(cin, dest);
+        mensagens.push_back(new EmailMsg(texto, rem, dest));
+    } else if (tipo == 2) {
+        cout << "Telemovel do/a remetente: ";
+        getline(cin, rem);
+        cout << "Telemovel do/a destinatario/a: ";
+        getline(cin, dest);
+        mensagens.push_back(new MobileMsg(texto, rem, dest));
+    }
+    else {
+        cout << "Erro. Tipo de mensagem invalido" << endl;
+    }
+}
+void FileMsgInput(vector<Msg*> &mensagens) {
+    string file;
+    cout << "Nome do ficheiro de mensagens CSV: ";
+    getline(cin, file);
+
+    ifstream ficheiro(file);
+    string linha;
+    if (ficheiro.is_open()) {
+        int cont = 0;
+        while (getline(ficheiro, linha)) {
+            if(linha.empty()) continue;
+            size_t p1 = linha.find(',');
+            size_t p2 = linha.find(',', p1 + 1);
+            size_t p3 = linha.find(',', p2 + 1);
+
+            if (p1 != string::npos && p2 != string::npos && p3 != string::npos) {
+                string tipo = linha.substr(0, p1);
+                string info = linha.substr(p1 + 1, p2 - p1 - 1);
+                string src = linha.substr(p2 + 1, p3 - p2 - 1);
+                string dst = linha.substr(p3 + 1);
+                if (tipo == "email") {
+                    mensagens.push_back(new EmailMsg(info, src, dst));
+                    cont ++;
+                }
+                else if (tipo == "sms") {
+                    mensagens.push_back(new MobileMsg(info, src, dst));
+                    cont ++;
+                }
+            }
+        }
+        ficheiro.close();
+        cout << cont << " Mensagens carregadas com sucesso" << endl;
+        
+    }
+    else{
+        cout << "Erro ao abrir o ficheiro." << endl;
+    }
+}
 
 int main() {
-    NetworkSocket client(0);  // Porta 0 = SO escolhe uma porta livre
+#if 1
+User u1("António", "aa@site.pt",  "+351 999888777");
+User u2("Maria",   "mm@mail.com", "+1 234432234");
+
+    cout << u1 << "\n";
+    cout << u2 << "\n";
+    // Saída esperada (o formato exacto depende do seu operator<<):
+    //   Utilizador: António, email: aa@site.pt, Movel: +351 999888777.
+    //   Utilizador: Maria, email: mm@mail.com, Movel: +1 234432234.
+#endif
     
-    if (!client.isValid()) {
-        std::cerr << "Falha ao criar socket cliente" << std::endl;
-        return 1;
+#if 1
+    EmailMsg m1("Mensagem de teste 1", "aa@ua.pt", "bb@ua.pt");
+    EmailMsg m2("Mensagem de teste 2", "cc@ua.pt", "bb@ua.pt");
+    EmailMsg m3("Mensagem de teste 3", "ax@ua.pt", "dd@ua.pt");
+
+    MobileMsg s1("SMS de teste 1", "912345678", "987654321");
+    MobileMsg s2("SMS de teste 2", "911111111", "922222222");
+    MobileMsg s3("SMS de teste 3", "933333333", "944444444");
+    cout << "\n--- Emails ---\n";
+    cout << m1 << "\n" << m2 << "\n" << m3 << "\n";
+    // IDs esperados: #1, #2, #3
+
+    cout << "\n--- SMS ---\n";
+    cout << s1 << "\n" << s2 << "\n" << s3 << "\n";
+    // IDs esperados: #1000, #1001, #1002
+#endif
+    
+#if 1
+    vector<Msg*> mensagens;
+    mensagens.push_back(new EmailMsg("Email na lista", "aa@ua.pt",   "bb@ua.pt"));
+    mensagens.push_back(new MobileMsg("SMS na lista", "912345678", "987654321"));
+    mensagens.push_back(new EmailMsg("Outro email", "cc@ua.pt",   "dd@ua.pt"));
+    mensagens.push_back(new MobileMsg("Outro SMS", "933333333", "944444444"));
+
+    cout << "\n--- Todas as mensagens (polimorfismo) ---\n";
+    for (Msg* m : mensagens) {
+        cout << *m << "\n";     // chama printMsg() do tipo correto
     }
-    
-    if (!client.setRemoteAddress("127.0.0.1", 5000)) {
-        std::cerr << "Falha ao definir endereço remoto" << std::endl;
-        return 1;
+
+    for (Msg* m : mensagens) {
+        cout << "Tipo: " << m->getType() << "\n";
     }
-    
-    for (int i = 0; i < 5; ++i) {
-        std::string msg = "Mensagem " + std::to_string(i + 1);
-        if (client.send(msg)) {
-            std::cout << "Cliente enviou: " << msg << std::endl;
+
+    for (Msg* m : mensagens) delete m;
+    mensagens.clear();
+#endif
+
+#if 1
+    vector<User>  utilizadores;
+    vector<Msg*>  pendentes;    // mensagens ainda não enviadas
+    vector<Msg*>  enviadas;     // mensagens já enviadas (Parte C)
+
+    int opcao = -1;
+    while (opcao != 0) {
+        cout << "\n--=== Menu ===--\n"
+             << "1.) Adicionar utilizador (teclado)\n"
+             << "2.) Carregar utilizadores de ficheiro CSV\n"
+             << "3.) Listar utilizadores\n"
+             << "4.) Adicionar mensagem (teclado)\n"
+             << "5.) Carregar mensagens de ficheiro CSV\n"
+             << "6.) Listar mensagens pendentes\n"
+             << "7.) Enviar mensagens pendentes\n"   
+             << "8.) Listar mensagens enviadas\n"    
+             << "0.) Sair\n"
+             << "Opcao: ";
+        cin >> opcao;
+        cin.ignore();
+
+        if (opcao == 1) {
+            InfoUser(utilizadores);
+
+        } else if (opcao == 2) {
+            FileInput(utilizadores);
+
+        } else if (opcao == 3) {
+            for (const User& u : utilizadores)
+                cout << u << "\n";
+
+        } else if (opcao == 4) {
+            criarMensagem(pendentes);
+            
+        } else if (opcao == 5) {
+            FileMsgInput(pendentes);
+
+        } else if (opcao == 6) {
+            if (pendentes.empty())
+                cout << "Nao ha mensagens pendentes.\n";
+            for (Msg* m : pendentes)
+                cout << *m << "\n";
+
+        } else if (opcao == 7) {
+                if(pendentes.empty()){
+                    cout << "Nenhuma mensagem para enviar." << endl;
+                    return 1;
+                }
+                NetworkSocket cliente(0);     // porta 0 = SO escolhe uma porta livre
+                if (!cliente.isValid()) {
+                    cerr << "Erro ao criar socket.\n";
+                    return 1;
+                }
+                if(!cliente.setRemoteAddress("127.0.0.1", 5000)) {
+                    cerr << "Erro ao definir endereco remoto.\n";
+                    return 1;
+                }
+                ofstream logFile("mensagens.log", ios::app);
+                    vector<Msg*> falhadas; // Para armazenar mensagens que falharam ao enviar
+                for(Msg* m : pendentes) {
+                    string texto = m->serialize();
+                    if(cliente.send(texto)) {
+                        cout << "Enviada: " << *m << "\n";
+                        logFile << texto << "\n";
+                        enviadas.push_back(m); 
+                    }
+                    else {
+                        cout << "Erro ao enviar mensagem" << endl;
+                        falhadas.push_back(m);
+                    }
+                }
+                pendentes = falhadas; // Limpa a lista de mensagens pendentes, mas não apaga
+                logFile.close();
+
+        } else if (opcao == 8) {
+            if (enviadas.empty())
+                cout << "Nenhuma mensagem enviada ainda.\n";
+            for (Msg* m : enviadas)
+                cout << *m << "\n";
         }
-        std::this_thread::sleep_for(std::chrono::seconds(1));
     }
-    
+
+    for (Msg* m : pendentes) delete m;
+    for (Msg* m : enviadas)  delete m;
+#endif
+
     return 0;
 }
